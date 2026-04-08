@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arush Padmawar — Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body class="home-body">
+
+<!-- Sticky Navbar -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">AP<span class="logo-dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="nav-link active">Home</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#hero" class="mob-link">Home</a>
+  <a href="#projects" class="mob-link">Projects</a>
+  <a href="#skills" class="mob-link">Skills</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Welcome to my world</p>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Arush</span>
+
+    </h1>
+    <p class="hero-subtitle">Engineer &nbsp;·&nbsp; Developer &nbsp;·&nbsp; Creator</p>
+    <p class="hero-desc">Building digital experiences that blend clean code with bold design. I turn ideas into reality — one line at a time.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== TRENDING PROJECTS ===== -->
+<section id="projects" class="section">
+  <div class="section-header">
+    <span class="section-badge">Featured Work</span>
+    <h2 class="section-title">Trending Projects <span class="badge-new">NEW</span></h2>
+    <p class="section-sub">A curated selection of my best work</p>
+  </div>
+
+  <div class="row-label">
+    <span class="row-icon">&#9654;</span> Top Picks for You
+  </div>
+  <div class="cards-row-wrap">
+    <button class="row-scroll-btn row-scroll-left" onclick="scrollRow('row1',-1)">&#8249;</button>
+    <div class="cards-row" id="row1">
+
+      <div class="card" tabindex="0">
+        <div class="card-img" style="background: linear-gradient(135deg,#0f172a,#1e3a5f);">
+          <div class="card-img-icon">&#128187;</div>
+        </div>
+        <div class="card-overlay">
+          <div class="card-overlay-badge">Web App</div>
+          <h3 class="card-title">Dev Dashboard</h3>
+          <p class="card-desc">A real-time developer productivity dashboard with live metrics, task tracking, and dark-mode UI.</p>
+          <div class="card-tags">
+            <span class="tag">DAX</span><span class="tag">DDL</span><span class="tag">DML</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" tabindex="0">
+        <div class="card-img" style="background: linear-gradient(135deg,#1a0533,#4c1d95);">
+          <div class="card-img-icon">&#127760;</div>
+        </div>
+        <div class="card-overlay">
+          <div class="card-overlay-badge">Full Stack</div>
+          <h3 class="card-title">Smart Traffic light Signal</h3>
+          <p class="card-desc">Dynamic Traffic Signals which analyse the traffic in a lane and assigns the red signal and green signal time!!</p>
+          <div class="card-tags">
+            <span class="tag">yolo v8</span><span class="tag">Html</span><span class="tag">JS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" tabindex="0">
+        <div class="card-img" style="background: linear-gradient(135deg,#0c1a0c,#14532d);">
+          <div class="card-img-icon">&#129302;</div>
+        </div>
+        <div class="card-overlay">
+          <div class="card-overlay-badge">AI / ML</div>
+          <h3 class="card-title">IKIGAI</h3>
+          <p class="card-desc">Conversational AI chatbot with sentiment analysis, conversation memory, and a clean messenger-style UI.</p>
+          <div class="card-tags">
+            <span class="tag">Python</span><span class="tag">API</span><span class="tag">JS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" tabindex="0">
+        <div class="card-img" style="background: linear-gradient(135deg,#1c0f00,#7c2d12);">
+          <div class="card-img-icon">&#127925;</div>
+        </div>
+        <div class="card-overlay">
+          <div class="card-overlay-badge">Mobile</div>
+          <h3 class="card-title">BeatFlow</h3>
+          <p class="card-desc">Music streaming interface with animated waveforms, playlist management, and gesture-driven controls.</p>
+          <div class="card-tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">PHP</span>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+    <button class="row-scroll-btn row-scroll-right" onclick="scrollRow('row1',1)">&#8250;</button>
+  </div>
+
+  <div class="row-label" style="margin-top:2.5rem;">
+    <span class="row-icon" style="color:#f59e0b;">&#9650;</span> Recently Added
+  </div>
+  <div class="cards-row-wrap">
+    <button class="row-scroll-btn row-scroll-left" onclick="scrollRow('row2',-1)">&#8249;</button>
+    <div class="cards-row" id="row2">
+
+      <div class="card card-wide" tabindex="0">
+        <div class="card-img" style="background: linear-gradient(135deg,#150a00,#92400e);">
+          <div class="card-img-icon">&#128218;</div>
+        </div>
+        <div class="card-overlay">
+          <div class="card-overlay-badge">EdTech</div>
+          <h3 class="card-title">EduKnights</h3>
+          <p class="card-desc">Interactive quiz platform with real-time scoring, leaderboards, question banks, and progress analytics.</p>
+          <div class="card-tags">
+            <span class="tag">PHP</span><span class="tag">JS</span><span class="tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="row-scroll-btn row-scroll-right" onclick="scrollRow('row2',1)">&#8250;</button>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="section">
+  <div class="section-header">
+    <span class="section-badge">My Arsenal</span>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
+    <p class="section-sub">Tools I use to build great software</p>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">&#128196;</span>
+        <h3>Frontend</h3>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill sp-blue">HTML5</span>
+        <span class="skill-pill sp-blue">CSS3</span>
+        <span class="skill-pill sp-blue">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">&#128421;</span>
+        <h3>Backend</h3>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill sp-green">PHP</span>
+        <span class="skill-pill sp-green">ORACLE SQL</span>
+        <span class="skill-pill sp-green">Python</span>
+        <span class="skill-pill sp-green">DJANGO</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">&#128736;</span>
+        <h3>Tools &amp; DevOps</h3>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill sp-purple">Git / GitHub</span>
+        <span class="skill-pill sp-purple">VS Code</span>
+        <span class="skill-pill sp-purple">ORACLE 12CC</span>
+        <span class="skill-pill sp-purple">POWER BI</span>
+        <span class="skill-pill sp-purple">Figma</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-cat-header">
+        <span class="skill-cat-icon">&#127775;</span>
+        <h3>Soft Skills</h3>
+      </div>
+      <div class="skill-pills">
+        <span class="skill-pill sp-amber">Problem Solving</span>
+        <span class="skill-pill sp-amber">Communication</span>
+        <span class="skill-pill sp-amber">Anchoring</span>
+        <span class="skill-pill sp-amber">Leadership</span>
+        <span class="skill-pill sp-amber">Team Collaboration</span>
+        <span class="skill-pill sp-amber">Event Management</span>
+        <span class="skill-pill sp-amber">Mentoring</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Skill bars -->
+  <div class="skill-bars">
+    <div class="skill-bar-row">
+      <div class="skill-bar-label"><span>JavaScript</span><span class="skill-pct">60%</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-width="60" style="background: #3b82f6;"></div></div>
+    </div>
+    <div class="skill-bar-row">
+      <div class="skill-bar-label"><span>PHP</span><span class="skill-pct">65%</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65" style="background: #8b5cf6;"></div></div>
+    </div>
+    <div class="skill-bar-row">
+      <div class="skill-bar-label"><span>HTML / CSS</span><span class="skill-pct">95%</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95" style="background: #10b981;"></div></div>
+    </div>
+    <div class="skill-bar-row">
+      <div class="skill-bar-label"><span>Python</span><span class="skill-pct">75%</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75" style="background: #f59e0b;"></div></div>
+    </div>
+    <div class="skill-bar-row">
+      <div class="skill-bar-label"><span>SQL</span><span class="skill-pct">80%</span></div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80" style="background: #ef4444;"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACHIEVEMENTS ===== -->
+<section id="achievements" class="section">
+  <div class="section-header">
+    <span class="section-badge">Milestones</span>
+    <h2 class="section-title">Achievements</h2>
+  </div>
+  <div class="achievements-grid">
+    <div class="achievement-card">
+      <div class="achievement-icon">&#127942;</div>
+      <div class="achievement-num" data-target="3">0</div>
+      <div class="achievement-label">Projects Shipped</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">&#128640;</div>
+      <div class="achievement-num" data-target="4">0</div>
+      <div class="achievement-label">Hackathons Participated</div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">&#128101;</div>
+      <div class="achievement-num" data-target="2">0</div>
+      <div class="achievement-label">Happy Clients</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section">
+  <div class="section-header">
+    <span class="section-badge">Get In Touch</span>
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-sub">Have a project in mind? Let's talk.</p>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="contact-item">
+        <span class="contact-icon">&#128140;</span>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">padmawararush9@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">&#127758;</span>
+        <div>
+          <p class="contact-label">Location</p>
+          <p class="contact-value">India</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">&#128101;</span>
+        <div>
+          <p class="contact-label">Available for</p>
+          <p class="contact-value">Freelance &amp; Full-time</p>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn" title="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/arush-padmawar-b82a40329/" class="social-btn" title="LinkedIn">LI</a>
+        <a href="https://www.instagram.com/arushpadmawar45/?hl=en" class="social-btn" title="INSTA">IG</a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form" action="contact.php" method="POST">
+      <div id="form-msg" class="form-msg" style="display:none;"></div>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="Project enquiry, collab, etc."/>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+        Send Message <span class="btn-arrow">&#8594;</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-logo">AP<span class="logo-dot">.</span></p>
+    <p class="footer-copy">Designed &amp; built by <strong>Arush Padmawar</strong> &copy; 2025</p>
+    <p class="footer-tagline">Made with &#10084; and too much coffee</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

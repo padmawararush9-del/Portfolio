@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arush Padmawar</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    #intro-container {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #intro-svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #intro-name {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 0 30px #3b82f6, 0 0 60px #1d4ed8;
+      transition: opacity 0.8s ease;
+    }
+
+    #intro-sub {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #60a5fa;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      opacity: 0;
+      text-align: center;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: opacity 0.8s ease 0.3s;
+    }
+
+    .star-burst {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 4px #fff, 0 0 20px 8px #93c5fd;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Stars background */
+    .bg-star {
+      position: fixed;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; }
+      50% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background stars -->
+<div id="bg-stars"></div>
+
+<div id="intro-container">
+  <svg id="intro-svg" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Glow filter -->
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="starGlow" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur stdDeviation="6" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Arc path (invisible, used for animation reference) -->
+    <path id="arc-path"
+      d="M 60 300 Q 300 20 540 300"
+      stroke="transparent" fill="none"/>
+
+    <!-- Animated arc (drawn progressively) -->
+    <path id="arc-draw"
+      d="M 60 300 Q 300 20 540 300"
+      stroke="#1d4ed8"
+      stroke-width="2"
+      fill="none"
+      filter="url(#glow)"
+      stroke-dasharray="800"
+      stroke-dashoffset="800"
+      opacity="0.8"/>
+
+    <!-- Secondary glow arc -->
+    <path id="arc-glow2"
+      d="M 60 300 Q 300 20 540 300"
+      stroke="#3b82f6"
+      stroke-width="1"
+      fill="none"
+      stroke-dasharray="800"
+      stroke-dashoffset="800"
+      opacity="0.4"/>
+
+    <!-- Shooting star dot -->
+    <circle id="shooting-star" cx="60" cy="300" r="5"
+      fill="#fff"
+      filter="url(#starGlow)"
+      opacity="0"/>
+
+    <!-- Star tail -->
+    <circle id="star-tail-1" cx="60" cy="300" r="3" fill="#93c5fd" opacity="0"/>
+    <circle id="star-tail-2" cx="60" cy="300" r="2" fill="#3b82f6" opacity="0"/>
+  </svg>
+
+  <div id="intro-name">Arush Padmawar</div>
+  <div id="intro-sub">Engineer &nbsp;·&nbsp; Developer &nbsp;·&nbsp; Creator</div>
+</div>
+
+<script>
+  // Generate background stars
+  const bgStars = document.getElementById('bg-stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'bg-star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      top: ${Math.random() * 100}vh;
+      left: ${Math.random() * 100}vw;
+      animation-delay: ${Math.random() * 3}s;
+      animation-duration: ${2 + Math.random() * 3}s;
+    `;
+    bgStars.appendChild(s);
+  }
+
+  // Bezier curve point calculator
+  function bezierPoint(t, p0, p1, p2) {
+    const mt = 1 - t;
+    return {
+      x: mt*mt*p0.x + 2*mt*t*p1.x + t*t*p2.x,
+      y: mt*mt*p0.y + 2*mt*t*p1.y + t*t*p2.y
+    };
+  }
+
+  const p0 = {x: 60, y: 300};
+  const p1 = {x: 300, y: 20};
+  const p2 = {x: 540, y: 300};
+
+  const arcDraw = document.getElementById('arc-draw');
+  const arcGlow2 = document.getElementById('arc-glow2');
+  const star = document.getElementById('shooting-star');
+  const tail1 = document.getElementById('star-tail-1');
+  const tail2 = document.getElementById('star-tail-2');
+  const nameEl = document.getElementById('intro-name');
+  const subEl = document.getElementById('intro-sub');
+
+  let phase = 0; // 0: draw arc, 1: move star, 2: show name
+
+  // Phase 1: Draw arc (1.2s)
+  setTimeout(() => {
+    arcDraw.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)';
+    arcGlow2.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)';
+    arcDraw.style.strokeDashoffset = '0';
+    arcGlow2.style.strokeDashoffset = '0';
+  }, 400);
+
+  // Phase 2: Move shooting star along arc (starts at 1.6s, duration 1.4s)
+  setTimeout(() => {
+    star.setAttribute('opacity', '1');
+    tail1.setAttribute('opacity', '0.6');
+    tail2.setAttribute('opacity', '0.4');
+
+    const duration = 1400;
+    const startTime = performance.now();
+
+    function animateStar(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+
+      const pos = bezierPoint(eased, p0, p1, p2);
+      const posT1 = bezierPoint(Math.max(0, eased - 0.06), p0, p1, p2);
+      const posT2 = bezierPoint(Math.max(0, eased - 0.12), p0, p1, p2);
+
+      star.setAttribute('cx', pos.x);
+      star.setAttribute('cy', pos.y);
+      tail1.setAttribute('cx', posT1.x);
+      tail1.setAttribute('cy', posT1.y);
+      tail2.setAttribute('cx', posT2.x);
+      tail2.setAttribute('cy', posT2.y);
+
+      if (t < 1) {
+        requestAnimationFrame(animateStar);
+      } else {
+        // Burst then fade star
+        setTimeout(() => {
+          star.setAttribute('r', '12');
+          star.style.transition = 'r 0.3s ease';
+          setTimeout(() => {
+            star.setAttribute('opacity', '0');
+            tail1.setAttribute('opacity', '0');
+            tail2.setAttribute('opacity', '0');
+          }, 200);
+        }, 100);
+      }
+    }
+    requestAnimationFrame(animateStar);
+  }, 1600);
+
+  // Phase 3: Show name (at 3.2s)
+  setTimeout(() => {
+    nameEl.style.opacity = '1';
+    subEl.style.opacity = '1';
+  }, 3200);
+
+  // Redirect to home (at 5.5s)
+  setTimeout(() => {
+    document.body.style.transition = 'opacity 0.7s ease';
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+      window.location.href = 'home.html';
+    }, 700);
+  }, 5300);
+</script>
+</body>
+</html>
